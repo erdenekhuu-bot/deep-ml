@@ -26,24 +26,16 @@ def train_neuron(features: torch.Tensor, labels: torch.Tensor, initial_weights: 
     mse_values = []
 
     for _ in range(epochs):
-        # Forward propagation
-        forward = torch.matmul(features, weights) + bias
+        forward = torch.matmul(features, weights) + bias # wx+b
         pred = torch.sigmoid(forward)
-
-        # Loss
-        loss = (1 / n) * torch.sum((pred - labels) ** 2)
+        loss = (1 / n) * torch.sum((pred - labels) ** 2) # mse loss
         mse_values.append(round(loss.item(), 4))
-
-        # Backpropagation
-        mse_grad = (2 / n) * (pred - labels)
-        sigmoid_grad = pred * (1 - pred)
-        chain_rule = mse_grad * sigmoid_grad
-
-        grad_w = torch.matmul(features.T, chain_rule)
-        grad_b = torch.sum(chain_rule)
-
-        # Gradient descent
-        weights = weights - learning_rate * grad_w
+        mse_grad = (2 / n) * (pred - labels) # derivative by mse
+        sigmoid_grad = pred * (1 - pred) # derivative by sigmoid
+        chain_rule = mse_grad * sigmoid_grad # multiply all local derivatives
+        grad_w = torch.matmul(features.T, chain_rule) # update weight
+        grad_b = torch.sum(chain_rule) # update bias
+        weights = weights - learning_rate * grad_w # gradient descent
         bias = bias - learning_rate * grad_b.item()
 
     return (
