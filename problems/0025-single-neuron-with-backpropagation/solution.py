@@ -17,18 +17,37 @@ def train_neuron(features: torch.Tensor, labels: torch.Tensor, initial_weights: 
     Returns:
         Tuple of (updated_weights, updated_bias, mse_values) all rounded to 4 decimal places
     """
-    n=features.shape[0]
-    mse_values=[]
+    features = torch.tensor(features, dtype=torch.float64)
+    labels = torch.tensor(labels, dtype=torch.float64).reshape(-1)
+    weights = torch.tensor(initial_weights, dtype=torch.float64)
+    bias = float(initial_bias)
+
+    n = features.shape[0]
+    mse_values = []
+
     for _ in range(epochs):
-        z=torch.matmul(features,initial_weights)+initial_bias
-        y_hat=torch.sigmoid(z)
-        mse=(1/n)*torch.sum((y_hat-labels)**2)
-        mse_values.append(round(mse.item(),4))
-        d_yhat=(2/n)*(y_hat-labels)
-        d_z=d_yhat*y_hat*(1-y_hat)
-        grad_w=features.T @ d_z
-        grad_b=d_z.sum()
-        initial_weights=initial_weights-learning_rate*grad_w
-        initial_bias=initial_bias-learning_rate*grad_b.item()
-    
-    return ([round(v, 4) for v in initial_weights.tolist()],round(initial_bias, 4),mse_values)
+        # Forward propagation
+        forward = torch.matmul(features, weights) + bias
+        pred = torch.sigmoid(forward)
+
+        # Loss
+        loss = (1 / n) * torch.sum((pred - labels) ** 2)
+        mse_values.append(round(loss.item(), 4))
+
+        # Backpropagation
+        mse_grad = (2 / n) * (pred - labels)
+        sigmoid_grad = pred * (1 - pred)
+        chain_rule = mse_grad * sigmoid_grad
+
+        grad_w = torch.matmul(features.T, chain_rule)
+        grad_b = torch.sum(chain_rule)
+
+        # Gradient descent
+        weights = weights - learning_rate * grad_w
+        bias = bias - learning_rate * grad_b.item()
+
+    return (
+        [round(w, 4) for w in weights.tolist()],
+        round(bias, 4),
+        mse_values
+    )
