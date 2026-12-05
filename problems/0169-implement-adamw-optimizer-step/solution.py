@@ -19,8 +19,8 @@ def adamw_update(w: torch.Tensor, g: torch.Tensor, m: torch.Tensor, v: torch.Ten
     """
     m=beta1*m+(1-beta1)*g
     v=beta2*v+(1-beta2)*(g*g)
-    bias_m=m/(1-beta1** t)
-    bias_v=v/(1-beta2** t)
+    bias_m=m/(1-beta1**t)
+    bias_v=v/(1-beta2**t)
     w=w-lr*weight_decay*w
     adamw=w-lr*(bias_m/torch.sqrt(bias_v)+epsilon)
     # Your code here

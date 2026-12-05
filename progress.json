@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T07:12:56.980Z",
+  "generated_at": "2026-12-05T07:14:00.498Z",
   "items": {
     "problem:9": {
       "kind": "problem",
@@ -834,7 +834,7 @@
       "url": "https://www.deep-ml.com/problems/169",
       "path": "problems/0169-implement-adamw-optimizer-step",
       "first_solved_at": "2026-12-05T07:11:40.288Z",
-      "last_pushed_at": "2026-12-05T07:11:40.288Z",
+      "last_pushed_at": "2026-12-05T07:12:43.633Z",
       "language": "python",
       "lines": 27
     }
