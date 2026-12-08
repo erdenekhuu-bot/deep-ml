@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:46:37.940Z",
+  "generated_at": "2026-12-08T07:47:25.805Z",
   "items": {
     "problem:9": {
       "kind": "problem",
@@ -873,7 +873,7 @@
       "url": "https://www.deep-ml.com/problems/29",
       "path": "problems/0029-random-shuffle-of-dataset",
       "first_solved_at": "2026-12-08T07:45:21.166Z",
-      "last_pushed_at": "2026-12-08T07:45:21.166Z",
+      "last_pushed_at": "2026-12-08T07:46:08.895Z",
       "language": "python",
       "lines": 11
     }
