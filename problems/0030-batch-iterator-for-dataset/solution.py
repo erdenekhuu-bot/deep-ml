@@ -15,4 +15,18 @@ def batch_iterator(X, y=None, batch_size=64):
     """
    
     # Hint: Use DataLoader with shuffle=False to preserve sample order.
-   
+    if y is not None:
+        dataset = TensorDataset(X, y)
+    else:
+        dataset = TensorDataset(X)
+
+    loader = DataLoader(
+        dataset,
+        batch_size=batch_size,
+        shuffle=False
+    )
+
+    if y is None:
+        return [batch[0] for batch in loader]
+
+    return list(loader)
