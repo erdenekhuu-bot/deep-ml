@@ -11,7 +11,7 @@ def softmax(t, dim):
         torch.Tensor: tensor of same shape as t; slices along dim sum to 1
     """
     """
-        that's i thought 
+        THAT'S I THOUGHT BUT MORE BETTER BELOW THERE !!!
 
         t=torch.tensor(t,dtype=torch.float32)
         row,col=t.shape
