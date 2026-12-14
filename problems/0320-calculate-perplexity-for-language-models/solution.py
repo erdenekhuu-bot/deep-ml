@@ -12,5 +12,6 @@ def calculate_perplexity(probabilities: list[float]) -> float:
         Perplexity value as a float
     """
     x=torch.tensor(probabilities,dtype=torch.float32)
-    pp=torch.exp((-1/x.size()[0]*(torch.sum(torch.log(x)))))
+    # pp=torch.exp((-1/x.size()[0]*(torch.sum(torch.log(x)))))
+    pp=torch.prod(x)**(-1/x.size()[0])
     return pp.item()
