@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T02:11:57.655Z",
+  "generated_at": "2026-12-14T02:13:06.177Z",
   "items": {
     "problem:9": {
       "kind": "problem",
@@ -912,9 +912,9 @@
       "url": "https://www.deep-ml.com/problems/129",
       "path": "problems/0129-calculate-unigram-probability-from-corpus",
       "first_solved_at": "2026-12-14T01:52:49.494Z",
-      "last_pushed_at": "2026-12-14T02:10:39.642Z",
+      "last_pushed_at": "2026-12-14T02:11:47.981Z",
       "language": "python",
-      "lines": 8
+      "lines": 6
     }
   }
 }

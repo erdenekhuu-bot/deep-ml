@@ -1,5 +1,3 @@
-from collections import Counter
-
 def unigram_probability(corpus: str, word: str) -> float:
     words=corpus.split()
     v=set(words)
