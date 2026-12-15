@@ -16,8 +16,6 @@ def OSA(source: str, target: str) -> int:
                     dp[i][j - 1],      # insertion
                     dp[i - 1][j - 1]   # substitution
                 )
-            if (i > 1 and j > 1
-                    and source[i - 1] == target[j - 2]
-                    and source[i - 2] == target[j - 1]):
+            if (i > 1 and j > 1 and source[i - 1] == target[j - 2] and source[i - 2] == target[j - 1]):
                 dp[i][j] = min(dp[i][j], dp[i - 2][j - 2] + 1)
     return dp[m][n]
