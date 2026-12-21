@@ -14,13 +14,6 @@ def byte_pair_encoding(corpus: dict, num_merges: int) -> list:
         List of tuples, where each tuple contains the two tokens that were merged.
         Example: [('l', 'o'), ('lo', 'w')]
     """
-    # adj_pair=Counter()
-    # for i,j in corpus.items():
-    #     token=i.split()
-    #     for w in zip(token,token[1:]):
-    #         adj_pair[w]+=j
-    # best_pair = max(adj_pair)
-    # return best_pair
     merges = []
     for _ in range(num_merges):
         adj_pair = Counter()
@@ -28,8 +21,6 @@ def byte_pair_encoding(corpus: dict, num_merges: int) -> list:
             tokens = word.split()
             for pair in zip(tokens, tokens[1:]):
                 adj_pair[pair] += freq
-        if not adj_pair:
-            break
         best_pair = max(adj_pair, key=adj_pair.get)
         new_corpus = {}
         for word, freq in corpus.items():
