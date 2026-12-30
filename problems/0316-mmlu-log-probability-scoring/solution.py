@@ -12,15 +12,13 @@ def mmlu_log_prob_score(log_probs: list, correct_answers: list) -> dict:
     Returns:
         Dictionary with 'accuracy', 'predictions', and 'avg_correct_prob'
     """
-    x=torch.as_tensor(log_probs,dtype=torch.float32)
+    x=torch.as_tensor(log_probs,dtype=torch.float32) # convert list to tensor
     prob_x=torch.softmax(x,dim=1)
     pred=torch.argmax(x,dim=1)
-    correct = torch.as_tensor(correct_answers, dtype=torch.long)
-    N = x.shape[0]
+    correct = torch.as_tensor(correct_answers, dtype=torch.long) # convert list to tensor
+    N = x.shape[0] # take out column size
     acc = (pred == correct).float().mean()
     avg_correct_prob = prob_x[torch.arange(N), correct].mean()
-    # acc=1/x.size()[0]*(pred.sum())
-    # acc_prob=1/x.size()[0]*(prob_x)
     return {
         'accuracy' : acc.item(),
         'predictions': pred.tolist(),
