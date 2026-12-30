@@ -16,7 +16,7 @@ def mmlu_log_prob_score(log_probs: list, correct_answers: list) -> dict:
     prob_x=torch.softmax(x,dim=1)
     pred=torch.argmax(x,dim=1)
     correct = torch.as_tensor(correct_answers, dtype=torch.long) # convert list to tensor
-    N = x.shape[0] # take out column size
+    N = x.shape[0] # take out column dim
     acc = (pred == correct).float().mean()
     avg_correct_prob = prob_x[torch.arange(N), correct].mean()
     return {
