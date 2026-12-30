@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:07:16.045Z",
+  "generated_at": "2026-12-30T08:10:27.574Z",
   "items": {
     "problem:9": {
       "kind": "problem",
@@ -980,6 +980,19 @@
       "last_pushed_at": "2026-12-30T08:05:55.574Z",
       "language": "python",
       "lines": 26
+    },
+    "problem:90": {
+      "kind": "problem",
+      "id": "90",
+      "title": "BM25 Ranking ",
+      "difficulty": "medium",
+      "category": "NLP",
+      "url": "https://www.deep-ml.com/problems/90",
+      "path": "problems/0090-bm25-ranking",
+      "first_solved_at": "2026-12-30T08:09:06.890Z",
+      "last_pushed_at": "2026-12-30T08:09:06.890Z",
+      "language": "python",
+      "lines": 29
     }
   }
 }
